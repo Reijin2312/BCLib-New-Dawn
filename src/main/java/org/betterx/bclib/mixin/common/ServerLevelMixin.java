@@ -33,18 +33,15 @@ public abstract class ServerLevelMixin extends Level {
             RegistryAccess registryAccess,
             Holder<DimensionType> holder,
             boolean bl,
-            boolean bl2,
-            long l,
             int i
     ) {
-        super(writableLevelData, resourceKey, registryAccess, holder, bl, bl2, l, i);
+        super(writableLevelData, resourceKey, registryAccess, holder, bl, i);
     }
 
 
     @Inject(
-            method = "<init>(Lnet/minecraft/server/MinecraftServer;Ljava/util/concurrent/Executor;Lnet/minecraft/world/level/storage/LevelStorageSource$LevelStorageAccess;Lnet/minecraft/world/level/storage/ServerLevelData;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/level/dimension/LevelStem;ZJLjava/util/List;Z)V",
-            at = @At("TAIL"),
-            require = 0 // keep optional in case constructor signature drifts
+            method = "<init>(Lnet/minecraft/server/MinecraftServer;Ljava/util/concurrent/Executor;Lnet/minecraft/world/level/storage/LevelStorageSource$LevelStorageAccess;Lnet/minecraft/world/level/storage/ServerLevelData;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/level/dimension/LevelStem;Ljava/util/List;Z)V",
+            at = @At("TAIL")
     )
     private void bclib_onServerWorldInit(
             MinecraftServer minecraftServer,
@@ -53,8 +50,6 @@ public abstract class ServerLevelMixin extends Level {
             ServerLevelData serverLevelData,
             ResourceKey resourceKey,
             LevelStem levelStem,
-            boolean bl,
-            long l,
             List<CustomSpawner> list,
             boolean bl2,
             CallbackInfo ci

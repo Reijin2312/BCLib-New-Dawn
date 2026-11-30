@@ -11,8 +11,8 @@ import org.betterx.bclib.util.BlocksHelper;
 import org.betterx.wover.state.api.WorldState;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
@@ -22,9 +22,11 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.ResourceKeyArgument;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.Permissions;
+import net.minecraft.commands.arguments.ResourceArgument;
 import net.minecraft.commands.arguments.IdentifierArgument;
-import net.minecraft.commands.arguments.ResourceOrTagKeyArgument;
+import net.minecraft.commands.arguments.ResourceOrTagArgument;
 import net.minecraft.commands.arguments.blocks.BlockInput;
 import net.minecraft.commands.arguments.blocks.BlockStateArgument;
 import net.minecraft.commands.arguments.blocks.BlockStateParser;
@@ -90,7 +92,7 @@ class PlaceCommandBuilder {
         );
         final Supplier<RequiredArgumentBuilder<CommandSourceStack, PlacementDirections>> placement = () -> Commands.argument(
                 PLACEMENT,
-                TemplatePlacementArgument.templatePlacement()
+                TemplatePlacementArgument.templatePlacement().toBrigadier()
         );
         final Supplier<RequiredArgumentBuilder<CommandSourceStack, Coordinates>> pos = () -> Commands.argument(
                 POS,
@@ -98,7 +100,7 @@ class PlaceCommandBuilder {
         );
         final Supplier<RequiredArgumentBuilder<CommandSourceStack, Integer>> recursionDepth = () -> Commands.argument(
                 RECURSION_DEPTH,
-                IntegerArgumentType.integer(0, 16)
+                IntegerArgument.integer(0, 16)
         );
         final Function<Boolean, RequiredArgumentBuilder<CommandSourceStack, PlacementDirections>> placeIt = (hasRecursionArg) -> placement
                 .get()
@@ -123,7 +125,7 @@ class PlaceCommandBuilder {
                                 pos.get().then(
                                         addOptionalsAndExecute(
                                                 ctx,
-                                                Commands.argument(SPAN, Float3ArgumentType.int3(0, 64)),
+                                                Commands.argument(SPAN, Float3ArgumentType.int3(0, 64).toBrigadier()),
                                                 false,
                                                 PlaceCommandBuilder::placeEmpty
                                         )
@@ -133,15 +135,15 @@ class PlaceCommandBuilder {
         );
         final Supplier<RequiredArgumentBuilder<CommandSourceStack, BlockInput>> replace = () -> Commands.argument(
                 REPLACE_WITH,
-                BlockStateArgument.block(ctx)
+                BlockStateArgument.block()
         );
         final Supplier<LiteralArgumentBuilder<CommandSourceStack>> replace_source = () -> Commands.literal(
                 REPLACE_FROM_WORLD);
         final Supplier<LiteralArgumentBuilder<CommandSourceStack>> rotate = () -> Commands.literal(ROLLABLE);
 
         final var jigsawTree = Commands.literal(JIGSAW).then(
-                Commands.argument(PlaceCommand.POOL, ResourceKeyArgument.key(Registries.TEMPLATE_POOL)).then(
-                        Commands.argument(CONNECTOR_NAME, ConnectorArgument.id())
+                Commands.argument(PlaceCommand.POOL, ResourceArgument.resource(Registries.TEMPLATE_POOL)).then(
+                        Commands.argument(CONNECTOR_NAME, ConnectorArgument.id().toBrigadier())
                                 .then(replace.get()
                                              .then(rotate.get()
                                                          .then(pos.get()
@@ -172,10 +174,10 @@ class PlaceCommandBuilder {
                 .literal(BLOCKS)
                 .then(
                         Commands.literal("location")
-                                .then(Commands.argument("namespace", StringArgumentType.string())
+                                .then(Commands.argument("namespace", StringArgument.string())
                                               .then(
                                                       Commands
-                                                              .argument("path", StringArgumentType.string())
+                                                              .argument("path", StringArgument.string())
                                                               .then(
                                                                       pos.get()
                                                                          .executes(this::placeBlocksMatchingLocation)
@@ -186,7 +188,7 @@ class PlaceCommandBuilder {
                 .then(
                         Commands.literal("tag")
                                 .then(Commands
-                                        .argument("blocktag", ResourceOrTagKeyArgument.resourceOrTagKey(Registries.BLOCK))
+                                        .argument("blocktag", ResourceOrTagArgument.resourceOrTag(Registries.BLOCK))
                                         .then(
                                                 pos.get()
                                                    .executes(this::placeBlocksMatchingTag)
@@ -207,8 +209,8 @@ class PlaceCommandBuilder {
     }
 
     private int placeBlocksMatchingLocation(CommandContext<CommandSourceStack> cc) {
-        final String namespace = StringArgumentType.getString(cc, "namespace");
-        final String path = StringArgumentType.getString(cc, "path");
+        final String namespace = StringArgument.getString(cc, "namespace");
+        final String path = StringArgument.getString(cc, "path");
         return placeMatchingBlocks(
                 cc,
                 (blocks) -> blocks.listElements().filter((holder) -> {
@@ -227,9 +229,9 @@ class PlaceCommandBuilder {
     private static final DynamicCommandExceptionType ERROR_PLACE_TAG_INVALID = new DynamicCommandExceptionType(object -> Component.translatableEscape("commands.place.tag.invalid", object));
 
     private int placeBlocksMatchingTag(CommandContext<CommandSourceStack> cc) {
-        final ResourceOrTagKeyArgument.Result<Block> tagResult;
+        final ResourceOrTagArgument.Result<Block> tagResult;
         try {
-            tagResult = ResourceOrTagKeyArgument.getResourceOrTagKey(cc, "blocktag", Registries.BLOCK, ERROR_PLACE_TAG_INVALID);
+            tagResult = ResourceOrTagArgument.getResourceOrTag(cc, "blocktag", Registries.BLOCK);
 
             final var tag = tagResult.unwrap().right().orElse(null);
             if (tag == null) return -1;
@@ -237,7 +239,7 @@ class PlaceCommandBuilder {
                     cc,
                     (blocks) -> {
                         List<Holder<Block>> blockHolders = new LinkedList<>();
-                        for (Holder<Block> bl : blocks.getTagOrEmpty(tag)) {
+                        for (Holder<Block> bl : tag) {
                             blockHolders.add(bl);
                         }
                         return blockHolders.stream();
@@ -337,7 +339,7 @@ class PlaceCommandBuilder {
         final Supplier<LiteralArgumentBuilder<CommandSourceStack>> replaceAir = () -> Commands.literal(FILL_VOID);
         final Supplier<RequiredArgumentBuilder<CommandSourceStack, BlockInput>> addBorder = () -> Commands.argument(
                 BORDER,
-                BlockStateArgument.block(commandBuildContext)
+                BlockStateArgument.block()
         );
 
         return root
@@ -392,7 +394,7 @@ class PlaceCommandBuilder {
         final PlacementDirections searchDir = TemplatePlacementArgument.getPlacement(ctx, PLACEMENT);
         final BlockInput blockInput = hasBorderArg ? BlockStateArgument.getBlock(ctx, BORDER) : null;
         final BlockPos pos = BlockPosArgument.getLoadedBlockPos(ctx, POS);
-        final int recursionDepth = hasRecursionArg ? IntegerArgumentType.getInteger(ctx, RECURSION_DEPTH) : 1;
+        final int recursionDepth = hasRecursionArg ? IntegerArgument.getInteger(ctx, RECURSION_DEPTH) : 1;
         final List<StructureNBT> structures = StructureNBT.createResourcesFrom(id, recursionDepth);
         if (structures != null) {
             Bounds b = Bounds.of(pos);
@@ -507,9 +509,10 @@ class PlaceCommandBuilder {
     ) throws CommandSyntaxException {
         // /bclib place jigsaw betterend:village/center_piece betterend:entrance fromWorld rollable 1235 -60 42
         final BlockPos pos = BlockPosArgument.getLoadedBlockPos(ctx, POS);
-        final Holder.Reference<StructureTemplatePool> pool = ResourceKeyArgument.getStructureTemplatePool(
+        final Holder.Reference<StructureTemplatePool> pool = ResourceArgument.getResource(
                 ctx,
-                PlaceCommand.POOL
+                PlaceCommand.POOL,
+                Registries.TEMPLATE_POOL
         );
         Identifier connector = IdentifierArgument.getId(ctx, CONNECTOR_NAME);
         if (connector.getNamespace().equals("-")) {
@@ -573,7 +576,7 @@ class PlaceCommandBuilder {
         if (level.getBlockEntity(pos) instanceof SpawnerBlockEntity entity) {
             CompoundTag tag = TagParser.parseCompoundFully(
                     "{SpawnData:{entity:{id:wither_skeleton,PersistenceRequired:1,HandItems:[{Count:1,id:netherite_sword},{Count:1,id:shield}],ArmorItems:[{Count:1,id:netherite_boots,tag:{Enchantments:[{id:protection,lvl:1}]}},{Count:1,id:netherite_leggings,tag:{Enchantments:[{id:protection,lvl:1}]}},{Count:1,id:netherite_chestplate,tag:{Enchantments:[{id:protection,lvl:1},{id:thorns,lvl:3}]}},{Count:1,id:netherite_helmet,tag:{Enchantments:[{id:protection,lvl:1}]}}],HandDropChances:[0.0f,0.0f],ArmorDropChances:[0.0f,0.0f,0.0f,0.0f]}, custom_spawn_rules:{sky_light_limit:{max_inclusive:13},block_light_limit:{max_inclusive:11}}},SpawnRange:4,SpawnCount:8,MaxNearbyEntities:18,Delay:499,MinSpawnDelay:300,MaxSpawnDelay:1600,RequiredPlayerRange:20}");
-            entity.loadCustomOnly(TagValueInput.create(ProblemReporter.DISCARDING, ctx.getSource().registryAccess(), tag));
+            entity.loadCustomOnly(TagValueInput.create(ProblemReporter.DISCARDING, ctx.getSource().holderGetters(), tag));
         }
 
         return Command.SINGLE_SUCCESS;
@@ -594,7 +597,7 @@ public class PlaceCommand {
     ) {
         final var command = Commands
                 .literal(PLACE_COMMAND)
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
+                .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)));
 
         new PlaceCommandBuilder().register(commandBuildContext, command);
 

@@ -1,5 +1,7 @@
 package org.betterx.bclib.items;
 
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
+
 import org.betterx.bclib.client.models.BasePatterns;
 import org.betterx.bclib.client.models.ModelsHelper;
 import org.betterx.bclib.client.models.PatternsHelper;
@@ -22,7 +24,7 @@ public class BaseSpawnEggItem extends SpawnEggItem implements ItemModelProvider 
     }
 
     private static Properties withSpawnEggId(EntityType<? extends Mob> type, Properties settings) {
-        Properties props = settings.spawnEgg(type);
+        Properties props = settings.spawns(type).dispensed(DispenseBehaviorIds.SPAWN_EGG);
         ResourceKey<Item> itemId = ItemRegistry.peekConstructionId();
         if (itemId != null) {
             props.setId(itemId);

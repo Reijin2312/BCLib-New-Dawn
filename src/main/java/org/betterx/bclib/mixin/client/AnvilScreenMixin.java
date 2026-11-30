@@ -54,7 +54,7 @@ public abstract class AnvilScreenMixin extends ItemCombinerScreen<AnvilMenu> {
                               .build());
 
         for (Button widget : bcl_buttons) {
-            widget.visible = false;
+            widget.setVisible(false);
             addRenderableWidget(widget);
         }
 
@@ -83,7 +83,7 @@ public abstract class AnvilScreenMixin extends ItemCombinerScreen<AnvilMenu> {
         AnvilScreenHandlerExtended anvilHandler = (AnvilScreenHandlerExtended) menu;
         boolean hasRecipe = anvilHandler.bcl_hasActiveRecipe();
         boolean visible = hasRecipe && anvilHandler.bcl_getSyncedRecipeCount() > 1;
-        bcl_buttons.forEach(button -> button.visible = visible);
+        bcl_buttons.forEach(button -> button.setVisible(visible));
         return hasRecipe;
     }
 

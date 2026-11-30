@@ -20,6 +20,6 @@ public class SDFCapsule extends SDFPrimitive {
 
     @Override
     public float getDistance(float x, float y, float z) {
-        return MHelper.length(x, y - Mth.clamp(y, 0, height), z) - radius;
+        return MHelper.length(x, y - Math.clamp(y, 0, height), z) - radius;
     }
 }

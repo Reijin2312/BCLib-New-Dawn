@@ -5,13 +5,15 @@ import org.betterx.wover.tag.api.predefined.CommonBlockTags;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.Permissions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.BlockPos.MutableBlockPos;
 import net.minecraft.core.Direction;
@@ -45,7 +47,7 @@ public class CommandRegistry {
             Commands.CommandSelection commandSelection
     ) {
         LiteralArgumentBuilder<CommandSourceStack> bnContext = Commands.literal("bclib")
-                                                                       .requires(Commands.hasPermission(Commands.LEVEL_OWNERS));
+                                                                       .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_OWNER)));
 
         bnContext = PlaceCommand.register(bnContext, commandBuildContext);
         bnContext = PrintInfo.register(bnContext);
@@ -56,22 +58,22 @@ public class CommandRegistry {
         dispatcher.register(
                 bnContext
                         .then(Commands.literal("request_garbage_collection")
-                                      .requires(Commands.hasPermission(Commands.LEVEL_OWNERS))
+                                      .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_OWNER)))
                                       .executes(CommandRegistry::requestGC)
                         )
                         .then(Commands.literal("debug_ore")
-                                      .requires(Commands.hasPermission(Commands.LEVEL_OWNERS))
+                                      .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_OWNER)))
                                       .then(Commands
-                                              .argument("rings", IntegerArgumentType.integer(0, 8))
-                                              .executes(ctx -> CommandRegistry.revealOre(ctx, IntegerArgumentType.getInteger(ctx, "rings"))))
+                                              .argument("rings", IntegerArgument.integer(0, 8))
+                                              .executes(ctx -> CommandRegistry.revealOre(ctx, IntegerArgument.getInteger(ctx, "rings"))))
                                       .executes((cc) -> CommandRegistry.revealOre(cc, 0))
                         )
                         .then(Commands.literal("sliceZ")
-                                      .requires(Commands.hasPermission(Commands.LEVEL_OWNERS))
+                                      .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_OWNER)))
                                       .executes(ctx -> slice(ctx, true))
                         )
                         .then(Commands.literal("sliceX")
-                                      .requires(Commands.hasPermission(Commands.LEVEL_OWNERS))
+                                      .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_OWNER)))
                                       .executes(ctx -> slice(ctx, false))
                         )
         );

@@ -16,7 +16,7 @@ import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DropExperienceBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
@@ -42,7 +42,7 @@ public class BaseOreBlock extends DropExperienceBlock implements RuntimeBlockMod
                         .requiresCorrectToolForDrops()
                         .destroyTime(3F)
                         .explosionResistance(9F)
-                        .sound(SoundType.STONE),
+                        .sound(BlockSoundSets.STONE),
                 drop, minCount, maxCount, experience, miningTag
         );
     }
@@ -74,7 +74,7 @@ public class BaseOreBlock extends DropExperienceBlock implements RuntimeBlockMod
                         .requiresCorrectToolForDrops()
                         .destroyTime(3F)
                         .explosionResistance(9F)
-                        .sound(SoundType.STONE),
+                        .sound(BlockSoundSets.STONE),
                 drop, minCount, maxCount, experience, miningLevel
         );
     }

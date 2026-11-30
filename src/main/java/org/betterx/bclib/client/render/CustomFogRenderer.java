@@ -93,7 +93,7 @@ public class CustomFogRenderer {
 
     private static void blendFogColorToSkyHorizon(FogData fog, Level level, float density) {
         if (level.dimension() != Level.END || !BackgroundInfo.hasSkyHorizonColor) return;
-        final float t = 1.0F - Mth.clamp(density - 1.0F, 0.0F, 1.0F);
+        final float t = 1.0F - Math.clamp(density - 1.0F, 0.0F, 1.0F);
         if (t <= 0.0F) return;
         fog.color.set(
                 Mth.lerp(t, fog.color.x(), BackgroundInfo.skyHorizonRed),
@@ -105,7 +105,7 @@ public class CustomFogRenderer {
 
     private static float startFactor(Level level, float density) {
         if (level.dimension() != Level.END) return START_FACTOR;
-        return Mth.lerp(Mth.clamp(density - 1.0F, 0.0F, 1.0F), THIN_START_FACTOR, START_FACTOR);
+        return Mth.lerp(Math.clamp(density - 1.0F, 0.0F, 1.0F), THIN_START_FACTOR, START_FACTOR);
     }
 
     private static float endFactor(float density) {

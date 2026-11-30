@@ -1,16 +1,15 @@
 package org.betterx.bclib.client.sound;
 
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.level.block.SoundType;
+import org.betterx.bclib.BCLib;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 
 public class BlockSounds {
-    public static final SoundType TERRAIN_SOUND = new SoundType(
-            1.0F,
-            1.0F,
-            SoundEvents.STONE_BREAK,
-            SoundEvents.WART_BLOCK_STEP,
-            SoundEvents.STONE_PLACE,
-            SoundEvents.STONE_HIT,
-            SoundEvents.STONE_FALL
+    public static final ResourceKey<BlockSoundSet> TERRAIN_SOUND = ResourceKey.create(
+            Registries.BLOCK_SOUND_SET,
+            Identifier.fromNamespaceAndPath(BCLib.MOD_ID, "terrain")
     );
 }

@@ -13,7 +13,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -36,7 +36,7 @@ public abstract class UpDownPlantBlock extends BaseBlockNotFull {
 
     /** Compatibility constructor retained for BCLib's pre-26.3 block API. */
     public UpDownPlantBlock() {
-        this(BehaviourBuilders.createPlant().sound(SoundType.GRASS));
+        this(BehaviourBuilders.createPlant().sound(BlockSoundSets.GRASS));
     }
 
     public UpDownPlantBlock(BlockBehaviour.Properties properties) {

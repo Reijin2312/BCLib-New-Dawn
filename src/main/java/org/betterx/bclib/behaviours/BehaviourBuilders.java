@@ -4,7 +4,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -36,7 +36,7 @@ public class BehaviourBuilders {
                 .mapColor(color)
                 .noOcclusion()
                 .instabreak()
-                .sound(SoundType.GRASS)
+                .sound(BlockSoundSets.GRASS)
                 .offsetType(offsetType)
                 .pushReaction(PushReaction.POPPED);
     }
@@ -54,7 +54,7 @@ public class BehaviourBuilders {
                 .replaceable()
                 .noCollision()
                 .strength(0.2f)
-                .sound(SoundType.VINE);
+                .sound(BlockSoundSets.VINE);
     }
 
     public static BlockBehaviour.Properties createVine(MapColor color) {
@@ -67,14 +67,14 @@ public class BehaviourBuilders {
                 .noCollision()
                 .noOcclusion()
                 .offsetType(BlockBehaviour.OffsetType.XZ)
-                .sound(SoundType.GRASS);
+                .sound(BlockSoundSets.GRASS);
     }
 
     public static BlockBehaviour.Properties createSeed(MapColor color) {
         return createPlant(color)
                 .noCollision()
                 .randomTicks()
-                .sound(SoundType.HARD_CROP)
+                .sound(BlockSoundSets.HARD_CROP)
                 .offsetType(BlockBehaviour.OffsetType.XZ);
     }
 
@@ -83,7 +83,7 @@ public class BehaviourBuilders {
                                  .noCollision()
                                  .replaceable()
                                  .strength(0.2f)
-                                 .sound(SoundType.GLOW_LICHEN);
+                                 .sound(BlockSoundSets.GLOW_LICHEN);
     }
 
     public static BlockBehaviour.Properties createWaterPlant() {
@@ -96,7 +96,7 @@ public class BehaviourBuilders {
                                         .instabreak()
                                         .noOcclusion()
                                         .noCollision()
-                                        .sound(SoundType.WET_GRASS)
+                                        .sound(BlockSoundSets.WET_GRASS)
                                         .offsetType(BlockBehaviour.OffsetType.XZ)
                                         .pushReaction(PushReaction.POPPED);
 
@@ -125,7 +125,7 @@ public class BehaviourBuilders {
                 .isViewBlocking((state, level, pos, box) -> false)
                 .pushReaction(PushReaction.POPPED)
                 .isRedstoneConductor((state, level, pos) -> false)
-                .sound(SoundType.GRASS);
+                .sound(BlockSoundSets.GRASS);
         if (flammable) {
             p.ignitedByLava();
         }
@@ -142,7 +142,7 @@ public class BehaviourBuilders {
                 .mapColor(color)
                 .randomTicks()
                 .strength(0.4F)
-                .sound(SoundType.WOOL)
+                .sound(BlockSoundSets.WOOL)
                 .pushReaction(PushReaction.POPPED)
                 .noOcclusion();
         if (flammable) {
@@ -160,7 +160,7 @@ public class BehaviourBuilders {
                                         .mapColor(color)
                                         .instrument(NoteBlockInstrument.IRON_XYLOPHONE)
                                         .strength(5.0F, 6.0F)
-                                        .sound(SoundType.METAL);
+                                        .sound(BlockSoundSets.METAL);
     }
 
     public static BlockBehaviour.Properties createStone() {
@@ -184,7 +184,7 @@ public class BehaviourBuilders {
                 .mapColor(color)
                 .instrument(NoteBlockInstrument.BASS)
                 .strength(2.0F)
-                .sound(SoundType.WOOD);
+                .sound(BlockSoundSets.WOOD);
 
 
         if (flammable) {
@@ -230,7 +230,7 @@ public class BehaviourBuilders {
                 .of()
                 .instrument(NoteBlockInstrument.HAT)
                 .strength(0.3F)
-                .sound(SoundType.GLASS)
+                .sound(BlockSoundSets.GLASS)
                 .noOcclusion()
                 .isValidSpawn((state, level, pos, entity) -> false)
                 .isRedstoneConductor((state, level, pos) -> false)
@@ -244,6 +244,6 @@ public class BehaviourBuilders {
                 .mapColor(MapColor.SNOW)
                 .requiresCorrectToolForDrops()
                 .strength(0.2F)
-                .sound(SoundType.SNOW);
+                .sound(BlockSoundSets.SNOW);
     }
 }

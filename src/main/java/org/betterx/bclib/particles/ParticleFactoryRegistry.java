@@ -2,15 +2,18 @@ package org.betterx.bclib.particles;
 
 import org.betterx.bclib.BCLib;
 
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.particle.ParticleProvider;
+import net.minecraft.client.particle.ParticleResources;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 import java.util.IdentityHashMap;
 import java.util.Map;
@@ -39,16 +42,27 @@ public final class ParticleFactoryRegistry {
     }
 
     @SubscribeEvent
-    public static void onRegisterParticleProviders(RegisterParticleProvidersEvent event) {
-        INSTANCE.factories.forEach((type, factory) -> registerFactory(event, type, factory));
+    public static void onRegisterParticleProviders(RegisterEvent event) {
+        if (event.getRegistryKey().equals(ClientRegistries.PARTICLE_PROVIDER)) {
+            INSTANCE.factories.forEach((type, factory) -> registerFactory(event, type, factory));
+        }
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
-    private static void registerFactory(
-            RegisterParticleProvidersEvent event,
-            ParticleType<?> type,
+    @SuppressWarnings("unchecked")
+    private static <T extends ParticleOptions> void registerFactory(
+            RegisterEvent event,
+            ParticleType<T> type,
             PendingParticleFactory<?> factory
     ) {
-        event.registerSpriteSet((ParticleType) type, spriteSet -> factory.create(spriteSet));
+        registerSpriteSet(event, type, (PendingParticleFactory<T>) factory);
+    }
+
+    public static <T extends ParticleOptions> void registerSpriteSet(
+            RegisterEvent event,
+            ParticleType<T> type,
+            PendingParticleFactory<T> factory
+    ) {
+        event.register(ClientRegistries.PARTICLE_PROVIDER, BuiltInRegistries.PARTICLE_TYPE.getKey(type),
+                () -> ParticleResources.instantiateSpriteParticleRegistration(type, factory::create));
     }
 }

@@ -19,7 +19,7 @@ import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealSource;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -40,12 +40,12 @@ public abstract class BaseDoublePlantBlock extends BaseBlockNotFull implements B
 
     /** Compatibility constructors retained for BCLib's pre-26.3 block API. */
     public BaseDoublePlantBlock() {
-        this(BehaviourBuilders.createPlant().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.NONE));
+        this(BehaviourBuilders.createPlant().sound(BlockSoundSets.GRASS).offsetType(BlockBehaviour.OffsetType.NONE));
     }
 
     public BaseDoublePlantBlock(int light) {
         this(BehaviourBuilders.createPlant()
-                .sound(SoundType.GRASS)
+                .sound(BlockSoundSets.GRASS)
                 .lightLevel(state -> state.getValue(TOP) ? light : 0)
                 .offsetType(BlockBehaviour.OffsetType.NONE));
     }

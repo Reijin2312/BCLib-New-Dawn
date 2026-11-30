@@ -2,7 +2,6 @@ package org.betterx.bclib;
 
 import org.betterx.bclib.api.v2.dataexchange.BCLibNetwork;
 import org.betterx.bclib.api.v2.levelgen.LevelGenEvents;
-import org.betterx.bclib.api.v2.ToolBlockTransformers;
 import org.betterx.bclib.api.v2.levelgen.structures.TemplatePiece;
 import org.betterx.bclib.api.v3.tag.BCLBlockTags;
 import org.betterx.bclib.commands.CommandRegistry;
@@ -51,7 +50,6 @@ public class BCLib {
 
     private void initialize(IEventBus modBus) {
         modBus.addListener(BCLibNetwork::registerPayloadHandlers);
-        ToolBlockTransformers.register(modBus);
         FuelRegistry.register(modBus);
         modBus.addListener(BCLibArguments::register);
         modBus.addListener(net.neoforged.neoforge.registries.RegisterEvent.class, BCLAttachments::register);

@@ -1,12 +1,14 @@
 package org.betterx.bclib.commands;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.Permissions;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -18,15 +20,15 @@ public class BlockStateIdCommand {
     public static LiteralArgumentBuilder<CommandSourceStack> register(LiteralArgumentBuilder<CommandSourceStack> bnContext) {
         return bnContext
                 .then(Commands.literal("blockstate_id")
-                              .requires(Commands.hasPermission(Commands.LEVEL_OWNERS))
-                              .then(Commands.argument("id", IntegerArgumentType.integer(0))
+                              .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_OWNER)))
+                              .then(Commands.argument("id", IntegerArgument.integer(0))
                                             .executes(BlockStateIdCommand::printBlockState)
                               )
                 );
     }
 
     private static int printBlockState(CommandContext<CommandSourceStack> ctx) {
-        int id = IntegerArgumentType.getInteger(ctx, "id");
+        int id = IntegerArgument.getInteger(ctx, "id");
         BlockState state = Block.stateById(id);
         if (state == null) {
             ctx.getSource().sendFailure(Component.literal("No blockstate for id " + id));

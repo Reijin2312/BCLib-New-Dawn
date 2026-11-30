@@ -1,5 +1,7 @@
 package org.betterx.bclib.api.v2.levelgen.structures;
 
+import org.betterx.wover.structure.api.structures.StructurePlacement;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
@@ -9,14 +11,13 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.NoiseColumn;
+import net.minecraft.world.level.levelgen.NoiseColumn;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.WorldGenerationContext;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
@@ -125,12 +126,7 @@ public abstract class TemplateStructure extends Structure {
         if (!hasValidBiomeAtRandomHeight(ctx, x, z))
             return Optional.empty();
 
-        WorldGenerationContext worldGenerationContext = new WorldGenerationContext(
-                ctx.chunkGenerator(),
-                ctx.heightAccessor()
-        );
-
-        StructureTemplate structureTemplate = ctx.structureTemplateManager().getOrCreate(config.location);
+        StructureTemplate structureTemplate = ctx.structureTemplateManager().getOrEmpty(config.location);
 
         final BiPredicate<BlockState, BlockState> isCorrectBase;
         final int searchStep;
@@ -155,7 +151,7 @@ public abstract class TemplateStructure extends Structure {
                 ctx.chunkGenerator().getSeaLevel()
                         + (searchStep > 0 ? 0 : (structureTemplate.getSize(Rotation.NONE).getY() + config.offsetY));
         final int maxHeight =
-                worldGenerationContext.getGenDepth()
+                Math.min(ctx.chunkGenerator().getGenDepth(), ctx.heightAccessor().getHeight())
                         - 4
                         - (searchStep > 0 ? (structureTemplate.getSize(Rotation.NONE).getY() + config.offsetY) : 0);
 
@@ -202,7 +198,7 @@ public abstract class TemplateStructure extends Structure {
 
         int baseCount = noiseColumns
                 .stream()
-                .map(column -> isCorrectBase.test(null, column.getBlock(y - searchStep)))
+                .map(column -> isCorrectBase.test(null, StructurePlacement.sampleBlock(column, y - searchStep)))
                 .filter(b -> b)
                 .map(b -> 1)
                 .reduce(0, (p, c) -> p + c);
@@ -271,7 +267,7 @@ public abstract class TemplateStructure extends Structure {
     private float airRatio(NoiseColumn column, int y, int height, int searchStep) {
         int airCount = 0;
         for (int i = y; i < y + height && i > y - height; i += searchStep) {
-            BlockState state = column.getBlock(i);
+            BlockState state = StructurePlacement.sampleBlock(column, i);
             if (state.isAir() || state.canBeReplaced()) {
                 airCount++;
             }
@@ -288,11 +284,11 @@ public abstract class TemplateStructure extends Structure {
             int maxHeight
     ) {
         int y = searchStep > 0 ? seaLevel : maxHeight - 1;
-        BlockState state = column.getBlock(y - searchStep);
+        BlockState state = StructurePlacement.sampleBlock(column, y - searchStep);
 
         for (; y < maxHeight && y >= seaLevel; y += searchStep) {
             BlockState before = state;
-            state = column.getBlock(y);
+            state = StructurePlacement.sampleBlock(column, y);
             if (isCorrectBase.test(state, before)) break;
         }
         return y;

@@ -9,6 +9,8 @@ import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.Permissions;
 import net.minecraft.core.QuartPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -36,7 +38,7 @@ public class DumpMap {
     public static LiteralArgumentBuilder<CommandSourceStack> register(LiteralArgumentBuilder<CommandSourceStack> bnContext) {
         return bnContext
                 .then(Commands.literal("dump_maps")
-                              .requires(Commands.hasPermission(Commands.LEVEL_OWNERS))
+                              .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_OWNER)))
                               .then(Commands.literal("png").executes(DumpMap::dumpImageMaps))
                               .then(Commands.literal("json").executes(DumpMap::dumpJsonMaps))
                 );

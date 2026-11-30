@@ -4,7 +4,7 @@ import org.betterx.bclib.behaviours.BehaviourBuilders;
 import org.betterx.wover.block.api.BlockProperties.TripleShape;
 
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -32,7 +32,7 @@ public class BaseVineBlock extends AbstractVineBlock {
     public BaseVineBlock(int light, boolean onlyBottomIsLit, Function<BlockBehaviour.Properties, BlockBehaviour.Properties> modifier) {
         this(
                 modifier.apply(BehaviourBuilders.createPlant()
-                        .sound(SoundType.GRASS)
+                        .sound(BlockSoundSets.GRASS)
                         .lightLevel(state -> onlyBottomIsLit
                                 ? state.getValue(SHAPE) == TripleShape.BOTTOM ? light : 0
                                 : light)

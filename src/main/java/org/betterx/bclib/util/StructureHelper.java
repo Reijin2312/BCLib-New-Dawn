@@ -68,10 +68,7 @@ public class StructureHelper {
     private static StructureTemplate readStructureFromStream(InputStream stream) throws IOException {
         CompoundTag nbttagcompound = NbtIo.readCompressed(stream, NbtAccounter.unlimitedHeap());
 
-        StructureTemplate template = new StructureTemplate();
-        template.load(BuiltInRegistries.BLOCK, nbttagcompound);
-
-        return template;
+        return StructureTemplate.load(BuiltInRegistries.BLOCK, nbttagcompound);
     }
 
     public static BlockPos offsetPos(BlockPos pos, StructureTemplate structure, Rotation rotation, Mirror mirror) {

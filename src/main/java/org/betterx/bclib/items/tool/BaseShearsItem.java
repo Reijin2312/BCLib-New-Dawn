@@ -5,6 +5,7 @@ import org.betterx.wover.tag.api.TagManager;
 import org.betterx.wover.tag.api.predefined.CommonItemTags;
 import org.betterx.wover.tag.api.predefined.MineableTags;
 
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -12,7 +13,7 @@ import net.minecraft.world.item.ShearsItem;
 
 public class BaseShearsItem extends ShearsItem {
     public BaseShearsItem(Properties properties) {
-        super(properties);
+        super(properties.dispensed(DispenseBehaviorIds.SHEARS));
     }
 
     public static boolean isShear(ItemStack tool) {

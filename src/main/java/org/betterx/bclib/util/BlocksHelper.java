@@ -11,6 +11,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -423,10 +424,10 @@ public class BlocksHelper {
         }
         if (state.getPistonPushReaction() == PushReaction.POPPED && block.defaultDestroyTime() == 0) return true;
 
-        if (state.getSoundType() == SoundType.GRASS
-                || state.getSoundType() == SoundType.WET_GRASS
-                || state.getSoundType() == SoundType.CROP
-                || state.getSoundType() == SoundType.CAVE_VINES
+        if (state.getSounds().filter(BlockSoundSets.GRASS::equals).isPresent()
+                || state.getSounds().filter(BlockSoundSets.WET_GRASS::equals).isPresent()
+                || state.getSounds().filter(BlockSoundSets.CROP::equals).isPresent()
+                || state.getSounds().filter(BlockSoundSets.CAVE_VINES::equals).isPresent()
 
         ) {
             return true;

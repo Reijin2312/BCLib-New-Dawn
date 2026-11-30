@@ -50,9 +50,9 @@ public class ClientHooksMixin {
         }
 
         if (hasDistantHorizons()) {
-            float fogRed = Mth.clamp(color.x, 0.0F, 1.0F);
-            float fogGreen = Mth.clamp(color.y, 0.0F, 1.0F);
-            float fogBlue = Mth.clamp(color.z, 0.0F, 1.0F);
+            float fogRed = Math.clamp(color.x, 0.0F, 1.0F);
+            float fogGreen = Math.clamp(color.y, 0.0F, 1.0F);
+            float fogBlue = Math.clamp(color.z, 0.0F, 1.0F);
 
             BackgroundInfo.fogColorRed = fogRed;
             BackgroundInfo.fogColorGreen = fogGreen;
@@ -78,9 +78,9 @@ public class ClientHooksMixin {
             }
         }
 
-        float fogRed = Mth.clamp(color.x, 0.0F, 1.0F);
-        float fogGreen = Mth.clamp(color.y, 0.0F, 1.0F);
-        float fogBlue = Mth.clamp(color.z, 0.0F, 1.0F);
+        float fogRed = Math.clamp(color.x, 0.0F, 1.0F);
+        float fogGreen = Math.clamp(color.y, 0.0F, 1.0F);
+        float fogBlue = Math.clamp(color.z, 0.0F, 1.0F);
 
         BackgroundInfo.fogColorRed = fogRed;
         BackgroundInfo.fogColorGreen = fogGreen;
