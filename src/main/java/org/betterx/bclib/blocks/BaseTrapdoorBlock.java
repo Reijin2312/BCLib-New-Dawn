@@ -28,7 +28,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -121,7 +121,7 @@ public abstract class BaseTrapdoorBlock extends TrapDoorBlock implements RenderL
 
     public static class Wood extends BaseTrapdoorBlock implements BehaviourWood {
         public Wood(Block source, BlockSetType type, boolean flammable) {
-            this(BehaviourBuilders.createTrapDoor(source.defaultMapColor(), flammable).sound(SoundType.WOOD), type);
+            this(BehaviourBuilders.createTrapDoor(source.defaultMapColor(), flammable).sound(BlockSoundSets.WOOD), type);
         }
 
         public Wood(Properties properties, BlockSetType type) {
@@ -141,7 +141,7 @@ public abstract class BaseTrapdoorBlock extends TrapDoorBlock implements RenderL
 
     public static class Stone extends BaseTrapdoorBlock implements BehaviourStone {
         public Stone(Block source, BlockSetType type) {
-            this(BehaviourBuilders.createTrapDoor(source.defaultMapColor(), false).sound(SoundType.STONE), type);
+            this(BehaviourBuilders.createTrapDoor(source.defaultMapColor(), false).sound(BlockSoundSets.STONE), type);
         }
 
         public Stone(Properties properties, BlockSetType type) {
@@ -151,7 +151,7 @@ public abstract class BaseTrapdoorBlock extends TrapDoorBlock implements RenderL
 
     public static class Metal extends BaseTrapdoorBlock implements BehaviourMetal {
         public Metal(Block source, BlockSetType type) {
-            this(BehaviourBuilders.createTrapDoor(source.defaultMapColor(), false).sound(SoundType.METAL), type);
+            this(BehaviourBuilders.createTrapDoor(source.defaultMapColor(), false).sound(BlockSoundSets.METAL), type);
         }
 
         public Metal(Properties properties, BlockSetType type) {

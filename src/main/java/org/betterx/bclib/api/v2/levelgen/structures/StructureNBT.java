@@ -121,7 +121,7 @@ public class StructureNBT {
         try (InputStream inputstream = openStructureStream(resource)) {
             if (inputstream == null) {
                 BCLib.LOGGER.error("Structure not found: " + getStructurePath(resource) + ".nbt");
-                return new StructureTemplate();
+                return StructureTemplate.EMPTY;
             }
             return readStructureFromStream(inputstream);
         } catch (IOException e) {
@@ -239,11 +239,7 @@ public class StructureNBT {
     private static StructureTemplate readStructureFromStream(InputStream stream) throws IOException {
         CompoundTag nbttagcompound = NbtIo.readCompressed(stream, NbtAccounter.unlimitedHeap());
 
-        StructureTemplate template = new StructureTemplate();
-
-        template.load(BuiltInRegistries.BLOCK, nbttagcompound);
-
-        return template;
+        return StructureTemplate.load(BuiltInRegistries.BLOCK, nbttagcompound);
     }
 
     public BlockPos getSize(Rotation rotation) {

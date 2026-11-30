@@ -21,7 +21,7 @@ public abstract class BaseUnderwaterWallPlantBlock extends BaseWallPlantBlock im
     }
 
     @Override
-    public boolean canPlaceLiquid(@Nullable LivingEntity p, BlockGetter world, BlockPos pos, BlockState state, Fluid fluid) {
+    public boolean canPlaceLiquid(@Nullable LivingEntity p, BlockGetter world, BlockPos pos, BlockState state, FluidState fluid) {
         return false;
     }
 
@@ -33,7 +33,7 @@ public abstract class BaseUnderwaterWallPlantBlock extends BaseWallPlantBlock im
     @Override
     @SuppressWarnings("deprecation")
     public FluidState getFluidState(BlockState state) {
-        return Fluids.WATER.getSource(false);
+        return Fluids.WATER.getSource();
     }
 
     @Override

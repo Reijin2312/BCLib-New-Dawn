@@ -25,6 +25,7 @@ public class FogRendererMixin {
             DeltaTracker deltaTracker,
             float darkenWorldAmount,
             ClientLevel level,
+            boolean thickFog,
             CallbackInfoReturnable<FogData> cir
     ) {
         CustomFogRenderer.updateBackgroundInfo(camera);

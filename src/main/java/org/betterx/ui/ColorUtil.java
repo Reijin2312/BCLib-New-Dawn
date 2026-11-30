@@ -260,7 +260,7 @@ public class ColorUtil {
     public static int colorBrigtness(int color, float val) {
         RGBtoHSB((color >> 16) & 255, (color >> 8) & 255, color & 255, FLOAT_BUFFER);
         FLOAT_BUFFER[2] += val / 10.0F;
-        FLOAT_BUFFER[2] = Mth.clamp(FLOAT_BUFFER[2], 0.0F, 1.0F);
+        FLOAT_BUFFER[2] = Math.clamp(FLOAT_BUFFER[2], 0.0F, 1.0F);
         return HSBtoRGB(FLOAT_BUFFER[0], FLOAT_BUFFER[1], FLOAT_BUFFER[2]);
     }
 

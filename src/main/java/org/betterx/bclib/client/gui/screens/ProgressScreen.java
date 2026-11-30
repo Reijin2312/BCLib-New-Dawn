@@ -10,7 +10,7 @@ import org.betterx.bclib.BCLib;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ProgressListener;
@@ -69,7 +69,7 @@ class ProgressLogoRender extends CustomRenderComponent<ProgressLogoRender> {
         if (yBarImage > 0) {
             final int uvTopLogo = (int) (relativeY * LOGO_SIZE);
             guiGraphics.blit(
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     BCLibLayoutScreen.BCLIB_LOGO_LOCATION,
                     xOffset,
                     yOffset,
@@ -87,7 +87,7 @@ class ProgressLogoRender extends CustomRenderComponent<ProgressLogoRender> {
         if (yBarImage < height) {
             final int uvTopPixelated = (int) (relativeY * PIXELATED_SIZE);
             guiGraphics.blit(
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     ProgressScreen.BCLIB_LOGO_PIXELATED_LOCATION,
                     xOffset,
                     yOffset + yBarImage,

@@ -17,8 +17,8 @@ public class SDFHeightmap extends SDFDisplacement {
             if (map == null) {
                 return 0F;
             }
-            float px = Mth.clamp(pos.x() * scale + offsetX, 0, map.getWidth() - 2);
-            float pz = Mth.clamp(pos.z() * scale + offsetZ, 0, map.getHeight() - 2);
+            float px = Math.clamp(pos.x() * scale + offsetX, 0, map.getWidth() - 2);
+            float pz = Math.clamp(pos.z() * scale + offsetZ, 0, map.getHeight() - 2);
             float dx = (px * cos - pz * sin);
             float dz = (pz * cos + px * sin);
             int x1 = Mth.floor(dx);

@@ -23,7 +23,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.SaplingBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -73,7 +73,7 @@ public class FeatureSaplingBlock extends SaplingBlock implements RenderLayerProv
                         .randomTicks()
                         .noCollision()
                         .lightLevel(state -> light)
-                        .sound(SoundType.GRASS),
+                        .sound(BlockSoundSets.GRASS),
                 featureSupplier
         );
     }

@@ -7,16 +7,13 @@ import org.betterx.bclib.blocks.BaseChestBlock;
 import org.betterx.bclib.blocks.BaseFurnaceBlock;
 import org.betterx.bclib.client.render.BaseChestBlockEntityRenderer;
 import org.betterx.bclib.interfaces.PostInitable;
-import org.betterx.bclib.items.tool.BaseShearsItem;
 import org.betterx.bclib.registry.BaseBlockEntities;
 
-import net.minecraft.core.dispenser.ShearsDispenseItemBehavior;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.DispenserBlock;
 
 import com.google.common.collect.Lists;
 
@@ -51,10 +48,6 @@ public class PostInitAPI {
         });
 
 
-        BuiltInRegistries.ITEM.forEach(item -> {
-            processItemCommon(item);
-        });
-
         if (postInitFunctions != null) {
             postInitFunctions.forEach(function -> function.accept(isClient));
             postInitFunctions = null;
@@ -66,12 +59,6 @@ public class PostInitAPI {
     private static void processBlockClient(Block block) {
         if (block instanceof BaseChestBlock) {
             BaseChestBlockEntityRenderer.registerRenderLayer(block);
-        }
-    }
-
-    private static void processItemCommon(Item item) {
-        if (item instanceof BaseShearsItem) {
-            DispenserBlock.registerBehavior(item.asItem(), new ShearsDispenseItemBehavior());
         }
     }
 

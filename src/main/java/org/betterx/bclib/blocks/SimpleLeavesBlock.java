@@ -5,7 +5,7 @@ import org.betterx.bclib.behaviours.interfaces.BehaviourLeaves;
 import org.betterx.bclib.client.render.BCLRenderLayer;
 import org.betterx.bclib.interfaces.RenderLayerProvider;
 
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
@@ -14,7 +14,7 @@ public class SimpleLeavesBlock extends BaseBlockNotFull implements RenderLayerPr
         this(
                 BehaviourBuilders
                         .createStaticLeaves(color, true)
-                        .sound(SoundType.GRASS)
+                        .sound(BlockSoundSets.GRASS)
         );
     }
 
@@ -23,7 +23,7 @@ public class SimpleLeavesBlock extends BaseBlockNotFull implements RenderLayerPr
                 BehaviourBuilders
                         .createStaticLeaves(color, true)
                         .lightLevel(ignored -> light)
-                        .sound(SoundType.GRASS)
+                        .sound(BlockSoundSets.GRASS)
         );
     }
 

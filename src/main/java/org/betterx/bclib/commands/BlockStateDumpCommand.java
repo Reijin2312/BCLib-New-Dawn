@@ -1,13 +1,15 @@
 package org.betterx.bclib.commands;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.Permissions;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -43,43 +45,43 @@ public class BlockStateDumpCommand {
     ) {
         return bnContext
                 .then(Commands.literal("blockstate_dump")
-                              .requires(Commands.hasPermission(Commands.LEVEL_OWNERS))
+                              .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_OWNER)))
                               .executes(ctx -> dump(ctx, DEFAULT_SAMPLE))
-                              .then(Commands.argument("count", IntegerArgumentType.integer(1, MAX_SAMPLE))
-                                            .executes(ctx -> dump(ctx, IntegerArgumentType.getInteger(ctx, "count")))
+                              .then(Commands.argument("count", IntegerArgument.integer(1, MAX_SAMPLE))
+                                            .executes(ctx -> dump(ctx, IntegerArgument.getInteger(ctx, "count")))
                               )
                 )
                 .then(Commands.literal("blockstate_dump_range")
-                              .requires(Commands.hasPermission(Commands.LEVEL_OWNERS))
-                              .then(Commands.argument("start", IntegerArgumentType.integer(0))
-                                            .then(Commands.argument("count", IntegerArgumentType.integer(1, MAX_DUMP_RANGE))
+                              .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_OWNER)))
+                              .then(Commands.argument("start", IntegerArgument.integer(0))
+                                            .then(Commands.argument("count", IntegerArgument.integer(1, MAX_DUMP_RANGE))
                                                           .executes(ctx -> dumpRange(
                                                                   ctx,
-                                                                  IntegerArgumentType.getInteger(ctx, "start"),
-                                                                  IntegerArgumentType.getInteger(ctx, "count")
+                                                                  IntegerArgument.getInteger(ctx, "start"),
+                                                                  IntegerArgument.getInteger(ctx, "count")
                                                           ))
                                             )
                               )
                 )
                 .then(Commands.literal("blockstate_hash")
-                              .requires(Commands.hasPermission(Commands.LEVEL_OWNERS))
-                              .then(Commands.argument("start", IntegerArgumentType.integer(0))
-                                            .then(Commands.argument("count", IntegerArgumentType.integer(1))
+                              .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_OWNER)))
+                              .then(Commands.argument("start", IntegerArgument.integer(0))
+                                            .then(Commands.argument("count", IntegerArgument.integer(1))
                                                           .executes(ctx -> hashRangeCommand(
                                                                   ctx,
-                                                                  IntegerArgumentType.getInteger(ctx, "start"),
-                                                                  IntegerArgumentType.getInteger(ctx, "count")
+                                                                  IntegerArgument.getInteger(ctx, "start"),
+                                                                  IntegerArgument.getInteger(ctx, "count")
                                                           ))
                                             )
                               )
                 )
                 .then(Commands.literal("blockstate_dump_file")
-                              .requires(Commands.hasPermission(Commands.LEVEL_OWNERS))
+                              .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_OWNER)))
                               .executes(ctx -> dumpFile(ctx, null))
-                              .then(Commands.argument("name", StringArgumentType.word())
+                              .then(Commands.argument("name", StringArgument.word())
                                             .executes(ctx -> dumpFile(
                                                     ctx,
-                                                    StringArgumentType.getString(ctx, "name")
+                                                    StringArgument.getString(ctx, "name")
                                             ))
                               )
                 );

@@ -8,7 +8,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BonemealSource;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -24,7 +24,7 @@ public abstract class UnderwaterPlantWithAgeBlock extends UnderwaterPlantBlock {
     public UnderwaterPlantWithAgeBlock() {
         this(BehaviourBuilders
                 .createWaterPlant()
-                .sound(SoundType.WET_GRASS)
+                .sound(BlockSoundSets.WET_GRASS)
                 .offsetType(BlockBehaviour.OffsetType.XZ)
         );
     }

@@ -3,23 +3,45 @@ package org.betterx.bclib.commands.arguments;
 import de.ambertation.wunderlib.math.Float3;
 
 import com.mojang.brigadier.StringReader;
-import com.mojang.brigadier.arguments.ArgumentType;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
-import net.minecraft.commands.arguments.coordinates.Vec3Argument;
+import net.minecraft.commands.arguments.SerializableArgument;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.commands.arguments.coordinates.WorldCoordinate;
+import net.minecraft.commands.arguments.coordinates.WorldCoordinates;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 
 import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 
-public class Float3ArgumentType implements ArgumentType<Float3> {
+public class Float3ArgumentType implements SerializableArgument.ContextFree<Float3> {
+    public static final Type<Float3ArgumentType> TYPE = new Type<>(
+            RecordCodecBuilder.<Float3ArgumentType>mapCodec(instance -> instance.group(
+                    Codec.BOOL.optionalFieldOf("as_int", true).forGetter(Float3ArgumentType::isInt),
+                    Codec.DOUBLE.optionalFieldOf("min", -Double.MAX_VALUE).forGetter(Float3ArgumentType::getMinimum),
+                    Codec.DOUBLE.optionalFieldOf("max", Double.MAX_VALUE).forGetter(Float3ArgumentType::getMaximum)
+            ).apply(instance, Float3ArgumentType::new)),
+            StreamCodec.composite(
+                    ByteBufCodecs.BOOL, Float3ArgumentType::isInt,
+                    ByteBufCodecs.DOUBLE, Float3ArgumentType::getMinimum,
+                    ByteBufCodecs.DOUBLE, Float3ArgumentType::getMaximum,
+                    Float3ArgumentType::new
+            )
+    );
+
+    @Override
+    public Type<Float3ArgumentType> type() {
+        return TYPE;
+    }
     private static final Collection<String> EXAMPLES = List.of("0 0 0");
 
     private final double minimum;
@@ -58,13 +80,13 @@ public class Float3ArgumentType implements ArgumentType<Float3> {
         double x = asInt ? parseInt(reader) : parseDouble(reader);
         if (!reader.canRead() || reader.peek() != ' ') {
             reader.setCursor(i);
-            throw Vec3Argument.ERROR_NOT_COMPLETE.createWithContext(reader);
+            throw WorldCoordinates.ERROR_NOT_COMPLETE_3D.createWithContext(reader);
         }
         reader.skip();
         double y = asInt ? parseInt(reader) : parseDouble(reader);
         if (!reader.canRead() || reader.peek() != ' ') {
             reader.setCursor(i);
-            throw Vec3Argument.ERROR_NOT_COMPLETE.createWithContext(reader);
+            throw WorldCoordinates.ERROR_NOT_COMPLETE_3D.createWithContext(reader);
         }
         reader.skip();
         double z = asInt ? parseInt(reader) : parseDouble(reader);
@@ -140,11 +162,11 @@ public class Float3ArgumentType implements ArgumentType<Float3> {
     }
 
     @Override
-    public <S> CompletableFuture<Suggestions> listSuggestions(CommandContext<S> context, SuggestionsBuilder builder) {
+    public CompletableFuture<Suggestions> listSuggestions(CommandContext<? extends SuggestionContext> context, SuggestionsBuilder builder) {
         final String remaining = builder.getRemaining();
-        return SharedSuggestionProvider.suggestCoordinates(
+        return SuggestionContext.suggestCoordinates(
                 remaining,
-                List.of(new SharedSuggestionProvider.TextCoordinates("8", "8", "8")),
+                List.of(new SuggestionContext.TextCoordinates("8", "8", "8")),
                 builder,
                 Commands.createValidator(this::parse)
         );

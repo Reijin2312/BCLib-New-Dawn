@@ -10,10 +10,9 @@ public class BaseBoatItem extends BoatItem implements CustomBoatTypeOverride, It
 
     public BaseBoatItem(boolean bl, BoatTypeOverride type, Properties properties) {
         super(
-                bl
+                properties.spawns(bl
                         ? (type.isRaft ? EntityTypes.BAMBOO_CHEST_RAFT : EntityTypes.OAK_CHEST_BOAT)
-                        : (type.isRaft ? EntityTypes.BAMBOO_RAFT : EntityTypes.OAK_BOAT),
-                properties
+                        : (type.isRaft ? EntityTypes.BAMBOO_RAFT : EntityTypes.OAK_BOAT))
         );
         bcl_setCustomType(type);
     }

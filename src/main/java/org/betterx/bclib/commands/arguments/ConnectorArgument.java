@@ -5,9 +5,11 @@ import org.betterx.bclib.commands.PlaceCommand;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
-import net.minecraft.commands.SharedSuggestionProvider;
-import net.minecraft.commands.arguments.IdentifierArgument;
-import net.minecraft.resources.ResourceKey;
+import com.mojang.brigadier.StringReader;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import net.minecraft.commands.arguments.SerializableArgument;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 
 import java.util.Arrays;
@@ -16,7 +18,18 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import org.jetbrains.annotations.NotNull;
 
-public class ConnectorArgument extends IdentifierArgument {
+public class ConnectorArgument implements SerializableArgument.ContextFree<Identifier> {
+    public static final Type<ConnectorArgument> TYPE = SerializableArgument.singletonType(id());
+
+    @Override
+    public Type<ConnectorArgument> type() {
+        return TYPE;
+    }
+
+    @Override
+    public Identifier parse(StringReader reader) throws CommandSyntaxException {
+        return Identifier.read(reader);
+    }
     private static final Collection<String> EXAMPLES = Arrays.asList("-:building_entrance", "-:bottom", "-:street");
 
     @Override
@@ -25,15 +38,15 @@ public class ConnectorArgument extends IdentifierArgument {
     }
 
     @Override
-    public <S> CompletableFuture<Suggestions> listSuggestions(CommandContext<S> context, SuggestionsBuilder builder) {
-        Identifier pool = null;
+    public CompletableFuture<Suggestions> listSuggestions(CommandContext<? extends SuggestionContext> context, SuggestionsBuilder builder) {
+        String namespace;
         try {
-            pool = context.getArgument(PlaceCommand.POOL, ResourceKey.class).identifier();
-        } catch (Throwable t) {
-            pool = Identifier.fromNamespaceAndPath("-", "");
+            namespace = context.getArgument(PlaceCommand.POOL, Holder.Reference.class).key().identifier().getNamespace();
+        } catch (IllegalArgumentException e) {
+            namespace = "-";
         }
-        return SharedSuggestionProvider.suggest(getStrings(
-                pool.getNamespace(),
+        return SuggestionContext.suggest(getStrings(
+                namespace,
                 List.of("bottom", "building_entrance", "street")
         ), builder);
     }

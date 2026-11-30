@@ -25,7 +25,7 @@ public class SDFPie extends SDFPrimitive {
         float px = Math.abs(x);
         float l = MHelper.length(px, y, z) - radius;
         float m = MHelper.dot(px, z, sin, cos);
-        m = Mth.clamp(m, 0, radius);
+        m = Math.clamp(m, 0, radius);
         m = MHelper.length(px - sin * m, z - cos * m);
         return MHelper.max(l, m * Math.signum(cos * px - sin * z));
     }

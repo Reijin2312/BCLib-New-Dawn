@@ -3,7 +3,7 @@ package org.betterx.bclib.behaviours;
 import org.betterx.bclib.behaviours.interfaces.*;
 
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 
@@ -18,7 +18,7 @@ public class BehaviourHelper {
     }
 
     public static boolean isStone(BlockSetType type) {
-        return type.soundType() == SoundType.STONE;
+        return BlockSoundSets.STONE.equals(type.blockSoundSet());
     }
 
     public static boolean isMetal(Block source) {
@@ -26,7 +26,7 @@ public class BehaviourHelper {
     }
 
     public static boolean isMetal(BlockSetType type) {
-        return type.soundType() == SoundType.METAL;
+        return BlockSoundSets.METAL.equals(type.blockSoundSet());
     }
 
     public static boolean isWood(Block source) {
@@ -34,7 +34,7 @@ public class BehaviourHelper {
     }
 
     public static boolean isWood(BlockSetType type) {
-        return type.soundType() == SoundType.WOOD;
+        return BlockSoundSets.WOOD.equals(type.blockSoundSet());
     }
 
     public static boolean isObsidian(Block source) {

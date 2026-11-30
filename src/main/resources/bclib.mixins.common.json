@@ -22,7 +22,6 @@
     "RecipeManagerAccessor",
     "RecipeMixin",
     "ReloadableServerResourcesMixin",
-    "RegistryDataLoaderMixin",
     "ServerLevelMixin",
     "WorldGenRegionMixin",
     "boat.BoatItemMixin",

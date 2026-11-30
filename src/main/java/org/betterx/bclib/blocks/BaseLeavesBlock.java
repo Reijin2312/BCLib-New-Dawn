@@ -28,7 +28,7 @@ public abstract class BaseLeavesBlock extends LeavesBlock implements RuntimeBloc
             Block sapling,
             BlockBehaviour.Properties properties
     ) {
-        super(AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties);
+        super(java.util.Optional.empty(), properties);
         this.sapling = sapling;
     }
 
@@ -38,7 +38,7 @@ public abstract class BaseLeavesBlock extends LeavesBlock implements RuntimeBloc
             MapColor color,
             Consumer<BlockBehaviour.Properties> customizeProperties
     ) {
-        super(AmbientLeavesBlockSoundPlayer.noAmbientSound(), BaseBlock.acceptAndReturn(customizeProperties, BehaviourBuilders.createLeaves(color, true)));
+        super(java.util.Optional.empty(), BaseBlock.acceptAndReturn(customizeProperties, BehaviourBuilders.createLeaves(color, true)));
         this.sapling = sapling;
     }
 
@@ -50,7 +50,7 @@ public abstract class BaseLeavesBlock extends LeavesBlock implements RuntimeBloc
             Consumer<BlockBehaviour.Properties> customizeProperties
     ) {
         super(
-                AmbientLeavesBlockSoundPlayer.noAmbientSound(),
+                java.util.Optional.empty(),
                 BaseBlock.acceptAndReturn(
                         customizeProperties,
                         BehaviourBuilders.createLeaves(color, true).lightLevel(state -> light)
@@ -61,13 +61,13 @@ public abstract class BaseLeavesBlock extends LeavesBlock implements RuntimeBloc
 
     @Deprecated(forRemoval = true)
     public BaseLeavesBlock(Block sapling, MapColor color) {
-        super(AmbientLeavesBlockSoundPlayer.noAmbientSound(), BehaviourBuilders.createLeaves(color, true));
+        super(java.util.Optional.empty(), BehaviourBuilders.createLeaves(color, true));
         this.sapling = sapling;
     }
 
     @Deprecated(forRemoval = true)
     public BaseLeavesBlock(Block sapling, MapColor color, int light) {
-        super(AmbientLeavesBlockSoundPlayer.noAmbientSound(), BehaviourBuilders.createLeaves(color, true).lightLevel(state -> light));
+        super(java.util.Optional.empty(), BehaviourBuilders.createLeaves(color, true).lightLevel(state -> light));
         this.sapling = sapling;
     }
 

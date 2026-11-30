@@ -40,7 +40,7 @@ public abstract class UnderwaterPlantBlock extends BaseBlockNotFull implements B
     public boolean canSurvive(BlockState state, LevelReader world, BlockPos pos) {
         BlockState down = world.getBlockState(pos.below());
         state = world.getBlockState(pos);
-        return isTerrain(down) && state.getFluidState().getType().equals(Fluids.WATER.getSource());
+        return isTerrain(down) && state.getFluidState().isSourceOfType(Fluids.WATER);
     }
 
     /**
@@ -136,7 +136,7 @@ public abstract class UnderwaterPlantBlock extends BaseBlockNotFull implements B
             BlockGetter blockGetter,
             BlockPos blockPos,
             BlockState blockState,
-            Fluid fluid
+            FluidState fluid
     ) {
         return false;
     }
@@ -148,6 +148,6 @@ public abstract class UnderwaterPlantBlock extends BaseBlockNotFull implements B
 
     @Override
     public @NotNull FluidState getFluidState(BlockState state) {
-        return Fluids.WATER.getSource(false);
+        return Fluids.WATER.getSource();
     }
 }

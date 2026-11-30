@@ -3,7 +3,7 @@ package org.betterx.bclib.blocks;
 import org.betterx.bclib.behaviours.BehaviourBuilders;
 
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -21,7 +21,7 @@ public abstract class FeatureHangingSaplingBlock extends FeatureSaplingBlock {
                         .randomTicks()
                         .noCollision()
                         .lightLevel(state -> light)
-                        .sound(SoundType.GRASS),
+                        .sound(BlockSoundSets.GRASS),
                 featureSupplier
         );
     }
