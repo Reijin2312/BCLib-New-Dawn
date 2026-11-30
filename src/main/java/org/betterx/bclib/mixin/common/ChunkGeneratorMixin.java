@@ -15,12 +15,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(ChunkGenerator.class)
 public class ChunkGeneratorMixin {
     @Unique
-    private int bclib_featureIteratorSeed;
+    private static final ThreadLocal<Integer> bclib_featureIteratorSeed = ThreadLocal.withInitial(() -> 0);
 
 
     @ModifyArg(method = "applyBiomeDecoration", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/levelgen/WorldgenRandom;setFeatureSeed(JII)V"))
     private long bclib_updateFeatureSeed(long seed) {
-        return Long.rotateRight(seed, bclib_featureIteratorSeed++);
+        final int featureIndex = bclib_featureIteratorSeed.get();
+        bclib_featureIteratorSeed.set(featureIndex + 1);
+        return Long.rotateRight(seed, featureIndex);
     }
 
     @Inject(method = "applyBiomeDecoration", at = @At("HEAD"))
@@ -30,6 +32,16 @@ public class ChunkGeneratorMixin {
             StructureManager structureFeatureManager,
             CallbackInfo ci
     ) {
-        bclib_featureIteratorSeed = 0;
+        bclib_featureIteratorSeed.set(0);
+    }
+
+    @Inject(method = "applyBiomeDecoration", at = @At("RETURN"))
+    private void bclib_clearFeatureSeed(
+            WorldGenLevel worldGenLevel,
+            ChunkAccess chunkAccess,
+            StructureManager structureFeatureManager,
+            CallbackInfo ci
+    ) {
+        bclib_featureIteratorSeed.remove();
     }
 }
