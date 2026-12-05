@@ -75,6 +75,9 @@ neoForge {
 
 
 sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.compileClasspath
+    }
     main {
         if (!enableEmiRuntime) {
             java {
@@ -88,6 +91,11 @@ sourceSets {
             ]
         }
     }
+}
+
+tasks.register('axeCompatibilityTestJar', Jar) {
+    archiveClassifier = 'axe-compatibility-test'
+    from sourceSets.gametest.output
 }
 
 dependencies {

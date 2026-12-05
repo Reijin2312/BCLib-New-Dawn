@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "bclib_axetest:strip_logs_with_an_axe",
+  "max_ticks": 40,
+  "required": true,
+  "setup_ticks": 1,
+  "structure": "betterend:biome/lantern_woods/stump_1"
+}
