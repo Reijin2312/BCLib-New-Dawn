@@ -13,6 +13,31 @@ public class MainConfig extends ConfigFile {
     ).setGroup(PATCH_GROUP);
 
 
+    private static final Group WOODEN_CONTENT = new Group(BCLib.C.namespace, "wooden_content", 1);
+
+    public final BooleanValue woodenFurniture = new BooleanValue(
+            WOODEN_CONTENT.title(), "wooden_furniture", true
+    ).setGroup(WOODEN_CONTENT);
+    public final BooleanValue woodenUtilityBlocks = new BooleanValue(
+            WOODEN_CONTENT.title(), "wooden_utility_blocks", true
+    ).setGroup(WOODEN_CONTENT);
+
+    public final BooleanValue vanillaWoodenUtilityBlocks = new BooleanValue(
+            WOODEN_CONTENT.title(), "vanilla_wooden_utility_blocks", true
+    ).setGroup(WOODEN_CONTENT);
+
+    public boolean woodenFurniture() {
+        return woodenFurniture.get();
+    }
+
+    public boolean woodenUtilityBlocks() {
+        return woodenUtilityBlocks.get();
+    }
+
+    public boolean vanillaWoodenUtilityBlocks() {
+        return vanillaWoodenUtilityBlocks.get();
+    }
+
     public MainConfig() {
         super(BCLib.C, "main");
     }

@@ -1,4 +1,10 @@
 {
+  "title.config.bclib.main.wooden_content.vanilla_wooden_utility_blocks": "Vanilla Wood Utility Variants",
+  "description.config.bclib.main.wooden_content.vanilla_wooden_utility_blocks": "Enable utility variants made from vanilla wood, such as warped chests. Disable this option to let Woodworks or Quark supply their own variants.",
+  "title.config.bclib.main.wooden_content.wooden_furniture": "Wooden Furniture",
+  "title.config.bclib.main.wooden_content.wooden_utility_blocks": "Wooden Utility Blocks",
+  "description.config.bclib.main.wooden_content.wooden_furniture": "Enable wooden chair and stool recipes and show these blocks in Creative Mode.",
+  "description.config.bclib.main.wooden_content.wooden_utility_blocks": "Enable recipes for wooden utility blocks and show these blocks in Creative Mode.",
   "bclib.datafixer.backupWarning.backup": "Create Backup before applying Fixes",
   "bclib.datafixer.backupWarning.fix": "Apply Fixes",
   "bclib.datafixer.backupWarning.message": "The Guardian detected, that the internals some installed Mods did change since this world was last played.\n\nWe can automatically change the world for you. If you continue without applying the changes the world may not load correct. Before you continue, you should create a Backup.",
