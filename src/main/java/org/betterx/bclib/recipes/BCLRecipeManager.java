@@ -1,6 +1,7 @@
 package org.betterx.bclib.recipes;
 
 import org.betterx.bclib.BCLib;
+import org.betterx.bclib.config.WoodenContent;
 import org.betterx.wover.config.api.DatapackConfigs;
 
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -92,6 +93,9 @@ public class BCLRecipeManager {
                 .instance()
                 .runForResource(manager, RECIPES_CONFIG_FILE, BCLRecipeManager::processRecipeConfig);
 
+        if (WoodenContent.hasDisabledCategory()) {
+            map.keySet().removeIf(id -> !WoodenContent.generatedRecipeEnabled(id));
+        }
         for (Identifier id : disabledRecipes) {
             BCLib.LOGGER.verbose("Disabling Recipe: {}", id);
 
@@ -106,7 +110,7 @@ public class BCLRecipeManager {
                 .instance()
                 .runForResource(manager, RECIPES_CONFIG_FILE, BCLRecipeManager::processRecipeConfig);
 
-        if (disabledRecipes.isEmpty()) {
+        if (disabledRecipes.isEmpty() && !WoodenContent.hasDisabledCategory()) {
             return recipeMap;
         }
 
@@ -116,7 +120,8 @@ public class BCLRecipeManager {
 
         ArrayList<RecipeHolder<?>> filtered = new ArrayList<>();
         for (RecipeHolder<?> holder : recipeMap.values()) {
-            if (!disabledRecipes.contains(holder.id().identifier())) {
+            if (!disabledRecipes.contains(holder.id().identifier())
+                    && WoodenContent.generatedRecipeEnabled(holder.id().identifier())) {
                 filtered.add(holder);
             }
         }
