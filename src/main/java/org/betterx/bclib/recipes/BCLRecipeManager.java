@@ -1,6 +1,7 @@
 package org.betterx.bclib.recipes;
 
 import org.betterx.bclib.BCLib;
+import org.betterx.bclib.config.WoodenContent;
 import org.betterx.wover.config.api.DatapackConfigs;
 
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -89,6 +90,9 @@ public class BCLRecipeManager {
                 .instance()
                 .runForResource(manager, RECIPES_CONFIG_FILE, BCLRecipeManager::processRecipeConfig);
 
+        if (WoodenContent.hasDisabledCategory()) {
+            map.keySet().removeIf(id -> !WoodenContent.generatedRecipeEnabled(id));
+        }
         for (ResourceLocation id : disabledRecipes) {
             BCLib.LOGGER.verbose("Disabling Recipe: {}", id);
 
