@@ -1,6 +1,7 @@
 package org.betterx.bclib.recipes;
 
 import org.betterx.bclib.BCLib;
+import org.betterx.bclib.config.WoodenContent;
 import org.betterx.wover.config.api.DatapackConfigs;
 import org.betterx.wover.recipe.api.SyncedRecipes;
 import org.betterx.wover.recipe.impl.RecipeLookups;
@@ -139,12 +140,13 @@ public class BCLRecipeManager {
                 .instance()
                 .runForResource(manager, RECIPES_CONFIG_FILE, BCLRecipeManager::processRecipeConfig);
 
-        if (disabledRecipes.isEmpty()) return loadedRecipes;
+        if (disabledRecipes.isEmpty() && !WoodenContent.hasDisabledCategory()) return loadedRecipes;
 
         final Set<Identifier> disabled = Set.copyOf(disabledRecipes);
         for (Identifier id : disabled) BCLib.LOGGER.verbose("Disabling Recipe: {}", id);
 
-        return RecipeLookups.filtered(loadedRecipes, key -> !disabled.contains(key.identifier()));
+        return RecipeLookups.filtered(loadedRecipes, key -> !disabled.contains(key.identifier())
+                && WoodenContent.generatedRecipeEnabled(key.identifier()));
     }
 
 }
