@@ -19,7 +19,8 @@ import java.util.concurrent.CompletableFuture;
 import org.jetbrains.annotations.NotNull;
 
 public class ConnectorArgument implements SerializableArgument.ContextFree<Identifier> {
-    public static final Type<ConnectorArgument> TYPE = SerializableArgument.singletonType(id());
+    private static final ConnectorArgument INSTANCE = new ConnectorArgument();
+    public static final Type<ConnectorArgument> TYPE = SerializableArgument.singletonType(INSTANCE);
 
     @Override
     public Type<ConnectorArgument> type() {
@@ -57,6 +58,6 @@ public class ConnectorArgument implements SerializableArgument.ContextFree<Ident
     }
 
     public static ConnectorArgument id() {
-        return new ConnectorArgument();
+        return INSTANCE;
     }
 }
