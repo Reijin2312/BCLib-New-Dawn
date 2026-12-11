@@ -60,7 +60,7 @@ public class ClientHooksMixin {
             return;
         }
 
-        if (world.dimension().equals(Level.END) && camera.getFluidInCamera() != FogType.WATER) {
+        if (world.dimension().equals(Level.END) && camera.getFogType() != FogType.WATER) {
             Entity entity = camera.entity();
             boolean hasNightVision = false;
             if (entity instanceof LivingEntity livingEntity) {
