@@ -7,7 +7,8 @@ import net.minecraft.commands.arguments.SerializableArgument;
 
 public class TemplatePlacementArgument
         extends StringRepresentableArgument<PlacementDirections> {
-    public static final Type<TemplatePlacementArgument> TYPE = SerializableArgument.singletonType(templatePlacement());
+    private static final TemplatePlacementArgument INSTANCE = new TemplatePlacementArgument();
+    public static final Type<TemplatePlacementArgument> TYPE = SerializableArgument.singletonType(INSTANCE);
 
     @Override
     public Type<TemplatePlacementArgument> type() {
@@ -19,7 +20,7 @@ public class TemplatePlacementArgument
     }
 
     public static TemplatePlacementArgument templatePlacement() {
-        return new TemplatePlacementArgument();
+        return INSTANCE;
     }
 
     public static PlacementDirections getPlacement(CommandContext<CommandSourceStack> commandContext, String string) {
