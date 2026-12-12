@@ -1,7 +1,7 @@
 modLoader="javafml"
 loaderVersion="[1,)"
 license="MIT (CC BY-NC-SA 4.0 for some Assets)"
-issueTrackerURL="https://github.com/quiqueck/bclib/issues"
+issueTrackerURL="https://github.com/Reijin2312/BCLib-New-Dawn/issues"
 
 [[mods]]
 modId="${mod_id}"
@@ -9,7 +9,7 @@ version="${version}"
 displayName="BCLib"
 description="A library for BetterX team mods"
 authors="Quiqueck, paulevs, Bulldog83, Raijin2312"
-displayURL="https://modrinth.com/mod/bclib"
+displayURL="https://modrinth.com/mod/bclib-neoforge"
 logoFile="assets/bclib/icon.png"
 
 [[dependencies.${mod_id}]]
