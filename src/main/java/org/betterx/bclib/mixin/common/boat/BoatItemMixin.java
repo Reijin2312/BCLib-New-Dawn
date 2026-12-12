@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(BoatItem.class)
 public class BoatItemMixin {
-    @Inject(method = "getBoat", at = @At("RETURN"))
+    @Inject(method = "getBoat", at = @At("RETURN"), remap = false)
     private void bclib$setBoatType(
             Level level, HitResult hit, ItemStack stack, Player player,
             CallbackInfoReturnable<AbstractBoat> callback

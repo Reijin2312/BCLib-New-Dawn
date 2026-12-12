@@ -25,7 +25,7 @@ public abstract class ItemStackTooltipMixin {
     @Shadow
     public abstract Item getItem();
 
-    @Inject(method = "addDetailsToTooltip", at = @At("TAIL"))
+    @Inject(method = "addDetailsToTooltip", at = @At("TAIL"), remap = false)
     private void bclib$appendSurvivalTooltip(
             Item.TooltipContext context, TooltipDisplay display, Player player, TooltipFlag flag,
             Consumer<Component> tooltip, CallbackInfo callback
