@@ -149,6 +149,9 @@ public class AlloyingRecipe implements Recipe<AlloyingRecipeInput>, UnknownRecei
         Builder group(@Nullable String group);
         Builder outputCount(int count);
 
+        Builder setPrimaryInput(ItemLike... inputs);
+        Builder setSecondaryInput(TagKey<Item> input);
+
         Builder setInput(ItemLike primaryInput, ItemLike secondaryInput);
         Builder setInput(TagKey<Item> primaryInput, TagKey<Item> secondaryInput);
         Builder setExperience(float amount);
