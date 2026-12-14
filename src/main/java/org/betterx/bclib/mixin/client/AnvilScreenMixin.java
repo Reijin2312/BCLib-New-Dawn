@@ -24,7 +24,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.List;
 
 @Mixin(value = AnvilScreen.class)
-public class AnvilScreenMixin extends ItemCombinerScreen<AnvilMenu> {
+public abstract class AnvilScreenMixin extends ItemCombinerScreen<AnvilMenu> {
 
     @Shadow
     private EditBox name;
@@ -37,20 +37,6 @@ public class AnvilScreenMixin extends ItemCombinerScreen<AnvilMenu> {
 
     public AnvilScreenMixin(AnvilMenu handler, Inventory playerInventory, Component title) {
         super(handler, playerInventory, title, ANVIL_LOCATION);
-    }
-
-    @Overwrite
-    @Override
-    protected void renderErrorIcon(GuiGraphics guiGraphics, int i, int j) {
-        if (this.bcl_hasRecipeError()) {
-            guiGraphics.blit(ANVIL_LOCATION, i + 65, j + 46, this.imageWidth, 0, 28, 21);
-        }
-    }
-
-    @Unique
-    private boolean bcl_hasRecipeError() {
-        //TODO: 1.19.4 check error conditions
-        return false;
     }
 
     @Inject(method = "subInit", at = @At("TAIL"))
