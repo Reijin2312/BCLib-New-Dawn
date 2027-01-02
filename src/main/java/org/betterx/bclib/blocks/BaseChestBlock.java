@@ -65,8 +65,8 @@ public abstract class BaseChestBlock extends ChestBlock implements BlockModelPro
                 this,
                 BCLModels.CHEST_ITEM,
                 new TextureMapping()
-                        .put(TextureSlot.TEXTURE, new Material(BuiltInRegistries.BLOCK.getKey(this).withPrefix("block/chest/")))
-                        .put(TextureSlot.PARTICLE, new Material(BuiltInRegistries.BLOCK.getKey(this).withPrefix("block/chest/")))
+                        .put(TextureSlot.TEXTURE, new Material(BuiltInRegistries.BLOCK.getKey(this).withPrefix("bclib_chest/")))
+                        .put(TextureSlot.PARTICLE, new Material(BuiltInRegistries.BLOCK.getKey(this).withPrefix("bclib_chest/")))
         );
     }
 
