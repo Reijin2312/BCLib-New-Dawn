@@ -1,6 +1,7 @@
 {
   "parent": "block/block",
   "textures": {
+    "particle": "#side",
     "top": "%modid%:block/%top%",
     "front": "%modid%:block/%front%",
     "side": "%modid%:block/%side%",
