@@ -54,8 +54,8 @@ public abstract class BasePlantWithAgeBlock extends BasePlantBlock {
 
     @Override
     @SuppressWarnings("deprecation")
-    public void tick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
-        super.tick(state, world, pos, random);
+    public void randomTick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
+        super.randomTick(state, world, pos, random);
         if (random.nextInt(8) == 0) {
             performBonemeal(world, random, pos, state, BonemealSource.INTERACTION);
         }
