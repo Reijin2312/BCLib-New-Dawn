@@ -16,13 +16,10 @@ import java.util.stream.IntStream;
 
 public class BCLibClient implements ClientModInitializer {
     private static final int LEGACY_TINT_LAYER_COUNT = 32;
-    private static CustomModelBakery modelBakery;
+    private static final CustomModelBakery MODEL_BAKERY = new CustomModelBakery();
 
     public static CustomModelBakery lazyModelbakery() {
-        if (modelBakery == null) {
-            modelBakery = new CustomModelBakery();
-        }
-        return modelBakery;
+        return MODEL_BAKERY;
     }
 
     public static List<BlockTintSource> createBlockTintSources(
@@ -49,7 +46,6 @@ public class BCLibClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        modelBakery = new CustomModelBakery();
 
         ModIntegrationAPI.registerAll();
         BaseBlockEntityRenders.register();

@@ -2,7 +2,6 @@ package org.betterx.bclib.sdf.primitive;
 
 import org.betterx.bclib.util.MHelper;
 
-import net.minecraft.util.Mth;
 
 public class SDFCappedCone extends SDFPrimitive {
     private float radius1;

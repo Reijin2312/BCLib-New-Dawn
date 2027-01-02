@@ -56,9 +56,9 @@ public abstract class UnderwaterPlantWithAgeBlock extends UnderwaterPlantBlock {
 
     @Override
     @SuppressWarnings("deprecation")
-    public void tick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
-        super.tick(state, world, pos, random);
-        if (isBonemealSuccess(world, random, pos, state, BonemealSource.INTERACTION)) {
+    public void randomTick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
+        super.randomTick(state, world, pos, random);
+        if (state.canSurvive(world, pos) && isBonemealSuccess(world, random, pos, state, BonemealSource.INTERACTION)) {
             performBonemeal(world, random, pos, state, BonemealSource.INTERACTION);
         }
     }
