@@ -7,7 +7,13 @@ import org.betterx.bclib.models.RecordItemModelProvider;
 
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.block.dispatch.multipart.MultiPartModel;
+import net.minecraft.client.renderer.item.ClientItem;
+import net.minecraft.client.renderer.item.CuboidItemModelWrapper;
+import net.minecraft.client.resources.model.BlockStateModelLoader;
+import net.minecraft.client.resources.model.ClientItemInfoLoader;
 import net.minecraft.client.resources.model.UnbakedModel;
+import java.util.HashMap;
+import java.util.IdentityHashMap;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -38,10 +44,37 @@ public class CustomModelBakery {
     }
 
     public UnbakedModel getItemModel(Identifier location) {
-        return models.get(location);
+        return models.get(location.getPath().startsWith("item/") ? location : location.withPrefix("item/"));
+    }
+
+    private final Map<Identifier, ClientItem> items = new HashMap<>();
+
+    public Map<Identifier, UnbakedModel> withGeneratedModels(Map<Identifier, UnbakedModel> loaded) {
+        if (models.isEmpty()) return loaded;
+        var result = new HashMap<>(loaded);
+        models.forEach(result::putIfAbsent);
+        return result;
+    }
+
+    public BlockStateModelLoader.LoadedModels withGeneratedStates(BlockStateModelLoader.LoadedModels loaded) {
+        if (blockModels.isEmpty()) return loaded;
+        var result = new IdentityHashMap<>(loaded.models());
+        blockModels.values().forEach(variants -> variants.forEach(pair -> result.putIfAbsent(pair.state(), pair.model())));
+        return new BlockStateModelLoader.LoadedModels(result);
+    }
+
+    public ClientItemInfoLoader.LoadedClientInfos withGeneratedItems(ClientItemInfoLoader.LoadedClientInfos loaded) {
+        if (items.isEmpty()) return loaded;
+        var result = new HashMap<>(loaded.contents());
+        items.forEach(result::putIfAbsent);
+        return new ClientItemInfoLoader.LoadedClientInfos(result);
     }
 
     public void loadCustomModels(ResourceManager resourceManager) {
+        models.clear();
+        blockModels.clear();
+        blockStateModels.clear();
+        items.clear();
         BuiltInRegistries.BLOCK.stream()
                                .filter(block -> block instanceof RuntimeBlockModelProvider)
                                .forEach(block -> {
@@ -58,12 +91,8 @@ public class CustomModelBakery {
                                        if (resourceManager.getResource(storageID).isEmpty()) {
                                            addBlockModel(blockID, block);
                                        }
-                                       storageID = Identifier.fromNamespaceAndPath(
-                                               blockID.getNamespace(),
-                                               "models/item/" + blockID.getPath() + ".json"
-                                       );
-                                       if (resourceManager.getResource(storageID).isEmpty()) {
-                                           addItemModel(blockID, (ItemModelProvider) block);
+                                       if (block.asItem() != net.minecraft.world.item.Items.AIR) {
+                                           addItemModel(resourceManager, BuiltInRegistries.ITEM.getKey(block.asItem()), (ItemModelProvider) block);
                                        }
                                    } catch (RuntimeException ex) {
                                        BCLib.LOGGER.error("Failed to build runtime block model for {}", blockID, ex);
@@ -79,10 +108,6 @@ public class CustomModelBakery {
                                       return;
                                   }
                                   try {
-                                      Identifier storageID = Identifier.fromNamespaceAndPath(
-                                              registryID.getNamespace(),
-                                              "models/item/" + registryID.getPath() + ".json"
-                                      );
                                       final ItemModelProvider provider = (item instanceof ItemModelProvider)
                                               ? (ItemModelProvider) item
                                               : RecordItemModelProvider.get(item);
@@ -91,9 +116,7 @@ public class CustomModelBakery {
                                           return;
                                       }
 
-                                      if (resourceManager.getResource(storageID).isEmpty()) {
-                                          addItemModel(registryID, provider);
-                                      }
+                                      addItemModel(resourceManager, registryID, provider);
                                   } catch (RuntimeException ex) {
                                       BCLib.LOGGER.error("Failed to build runtime item model for {}", registryID, ex);
                                   }
@@ -144,18 +167,15 @@ public class CustomModelBakery {
         blockModels.put(block, stateModels);
     }
 
-    private void addItemModel(Identifier itemID, ItemModelProvider provider) {
-        Identifier modelKey = itemID;
-        if (!models.containsKey(modelKey)) {
-            Identifier itemModelLocation = itemID.withPrefix("item/");
-            Object modelObj = provider.getItemModel(modelKey);
-            if (!(modelObj instanceof UnbakedModel model)) {
-                BCLib.LOGGER.warn("Skip runtime item model: missing model for {}", itemID);
-                return;
-            }
-            models.put(modelKey, model);
-            models.put(itemModelLocation, model);
+    private void addItemModel(ResourceManager resources, Identifier id, ItemModelProvider provider) {
+        if (items.containsKey(id) || resources.getResource(id.withPrefix("items/").withSuffix(".json")).isPresent()) return;
+        Identifier location = id.withPrefix("item/");
+        if (resources.getResource(location.withPrefix("models/").withSuffix(".json")).isEmpty()) {
+            if (!(provider.getItemModel(id) instanceof UnbakedModel model)) return;
+            models.put(location, model);
         }
+        var root = new CuboidItemModelWrapper.Unbaked(location, java.util.Optional.empty(), List.of());
+        items.put(id, new ClientItem(root, ClientItem.Properties.DEFAULT, null));
     }
 
     private static Identifier stateKey(Identifier blockId, BlockState blockState) {
