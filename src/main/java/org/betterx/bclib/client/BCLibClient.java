@@ -11,18 +11,14 @@ import org.betterx.bclib.registry.BaseBlockEntityRenders;
 import net.fabricmc.api.ClientModInitializer;
 
 public class BCLibClient implements ClientModInitializer {
-    private static CustomModelBakery modelBakery;
+    private static final CustomModelBakery MODEL_BAKERY = new CustomModelBakery();
 
     public static CustomModelBakery lazyModelbakery() {
-        if (modelBakery == null) {
-            modelBakery = new CustomModelBakery();
-        }
-        return modelBakery;
+        return MODEL_BAKERY;
     }
 
     @Override
     public void onInitializeClient() {
-        modelBakery = new CustomModelBakery();
 
         ModIntegrationAPI.registerAll();
         BaseBlockEntityRenders.register();

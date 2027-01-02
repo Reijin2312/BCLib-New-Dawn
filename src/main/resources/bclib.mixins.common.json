@@ -15,6 +15,7 @@
     "EnchantingTableBlockMixin",
     "LayerLightSectionStorageMixin",
     "LootPoolMixin",
+    "LootTableBuilderMixin",
     "MobSpawnSettingsAccessor",
     "PistonBaseBlockMixin",
     "PortalShapeMixin",
