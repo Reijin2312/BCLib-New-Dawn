@@ -19,7 +19,6 @@ import net.fabricmc.fabric.api.client.model.loading.v1.ModelResolver;
 
 public class BCLibClient implements ClientModInitializer {
     private static CustomModelBakery modelBakery;
-    private static boolean obeRegistered;
 
     public static CustomModelBakery lazyModelbakery() {
         if (modelBakery == null) {
@@ -40,17 +39,14 @@ public class BCLibClient implements ClientModInitializer {
 
         AtlasSetManager.addSource(AtlasSetManager.VANILLA_BLOCKS, new SpriteLister("entity/chest"));
         AtlasSetManager.addSource(AtlasSetManager.VANILLA_BLOCKS, new SpriteLister("blocks"));
+        if (FabricLoader.getInstance().isModLoaded("obe")) {
+            OBEIntegration.register();
+        }
 
     }
 
 
     private static void onInitializeModelLoader(ModelLoadingPlugin.Context pluginContext) {
-        // Model loading begins after every client entrypoint has run, including OBE's registry bootstrap.
-        if (!obeRegistered && FabricLoader.getInstance().isModLoaded("obe")) {
-            OBEIntegration.register();
-            obeRegistered = true;
-        }
-
         modelBakery.registerBlockStateResolvers(pluginContext);
 
         pluginContext.resolveModel().register(BCLibClient::resolveModel);

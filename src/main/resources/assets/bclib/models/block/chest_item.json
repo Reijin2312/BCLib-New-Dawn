@@ -1,6 +1,9 @@
 {
   "__comment": "Designed by Paulevs with Cubik Studio - https://cubik.studio",
   "parent": "block/block",
+  "textures": {
+    "particle": "#texture"
+  },
   "elements": [
     {
       "__comment": "Box1",

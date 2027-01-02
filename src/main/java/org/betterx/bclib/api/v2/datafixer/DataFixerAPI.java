@@ -29,6 +29,7 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 
 import java.io.*;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -307,6 +308,11 @@ public class DataFixerAPI {
     private static MigrationProfile loadProfileIfNeeded(File levelBaseDir) {
         if (!Configs.MAIN_CONFIG.applyPatches()) {
             LOGGER.info("World Patches are disabled");
+            return null;
+        }
+
+        var directory = levelBaseDir.toPath();
+        if (Files.notExists(directory.resolve("level.dat")) && Files.notExists(directory.resolve("level.dat_old"))) {
             return null;
         }
 
