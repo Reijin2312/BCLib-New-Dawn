@@ -21,18 +21,14 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 
 @EventBusSubscriber(modid = BCLib.MOD_ID, value = Dist.CLIENT)
 public class BCLibClient {
-    private static CustomModelBakery modelBakery;
+    private static final CustomModelBakery MODEL_BAKERY = new CustomModelBakery();
 
     public static CustomModelBakery lazyModelbakery() {
-        if (modelBakery == null) {
-            modelBakery = new CustomModelBakery();
-        }
-        return modelBakery;
+        return MODEL_BAKERY;
     }
 
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
-        modelBakery = new CustomModelBakery();
 
         ModIntegrationAPI.registerAll();
         DataExchangeAPI.prepareClientside();
