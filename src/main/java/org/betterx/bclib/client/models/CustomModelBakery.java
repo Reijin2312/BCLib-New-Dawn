@@ -20,7 +20,9 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Maps;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.function.BiConsumer;
 import java.util.Map;
 
 public class CustomModelBakery {
@@ -35,10 +37,32 @@ public class CustomModelBakery {
     }
 
     public UnbakedModel getItemModel(ResourceLocation location) {
-        return models.get(location);
+        return models.get(location.getPath().startsWith("item/") ? location : location.withPrefix("item/"));
+    }
+
+    public boolean emitBlockStates(Block block, BiConsumer<ModelResourceLocation, UnbakedModel> output) {
+        var variants = blockModels.get(block);
+        if (variants == null) return false;
+        for (var variant : variants) {
+            output.accept(BlockModelShaper.stateToModelLocation(variant.state()), variant.model());
+        }
+        return true;
+    }
+
+    public Map<ResourceLocation, BlockModel> withGeneratedModels(Map<ResourceLocation, BlockModel> resources) {
+        if (models.isEmpty()) return resources;
+        var result = new HashMap<>(resources);
+        models.forEach((id, model) -> {
+            if (model instanceof BlockModel json) {
+                result.putIfAbsent(id.withPrefix("models/").withSuffix(".json"), json);
+            }
+        });
+        return result;
     }
 
     public void loadCustomModels(ResourceManager resourceManager) {
+        models.clear();
+        blockModels.clear();
         BuiltInRegistries.BLOCK.stream()
                                .filter(block -> block instanceof RuntimeBlockModelProvider)
                                .forEach(block -> {
@@ -113,7 +137,6 @@ public class CustomModelBakery {
         if (defaultModel instanceof MultiPart) {
             states.forEach(blockState -> {
                 ModelResourceLocation stateID = BlockModelShaper.stateToModelLocation(blockID, blockState);
-                models.put(stateID.id(), defaultModel);
                 stateModels.add(new StateModelPair(blockState, defaultModel));
             });
         } else {
@@ -126,7 +149,6 @@ public class CustomModelBakery {
                     BCLib.LOGGER.warn("Skip runtime block model: missing model for {}", stateID);
                     model = defaultModel;
                 }
-                models.put(stateID.id(), model);
                 stateModels.add(new StateModelPair(blockState, model));
             });
         }
@@ -134,21 +156,10 @@ public class CustomModelBakery {
     }
 
     private void addItemModel(ResourceLocation itemID, ItemModelProvider provider) {
-        ModelResourceLocation modelLocation = new ModelResourceLocation(
-                itemID,
-                "inventory"
-        );
-
-        ResourceLocation modelKey = modelLocation.id();
-        if (!models.containsKey(modelKey)) {
-            ResourceLocation itemModelLocation = itemID.withPrefix("item/");
-            BlockModel model = provider.getItemModel(modelKey);
-            if (model == null) {
-                BCLib.LOGGER.warn("Skip runtime item model: missing model for {}", itemID);
-                return;
-            }
-            models.put(modelKey, model);
-            models.put(itemModelLocation, model);
+        ResourceLocation location = itemID.withPrefix("item/");
+        if (!models.containsKey(location)) {
+            BlockModel model = provider.getItemModel(itemID);
+            if (model != null) models.put(location, model);
         }
     }
 }

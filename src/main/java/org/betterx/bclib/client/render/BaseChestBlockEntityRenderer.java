@@ -12,7 +12,6 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.BrightnessCombiner;
-import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
@@ -56,11 +55,7 @@ public class BaseChestBlockEntityRenderer implements BlockEntityRenderer<BaseChe
     ) {
         Level world = entity.getLevel();
         boolean worldExists = world != null;
-        BlockState blockState = worldExists ? entity.getBlockState() : Blocks.CHEST.defaultBlockState()
-                                                                                   .setValue(
-                                                                                           ChestBlock.FACING,
-                                                                                           Direction.SOUTH
-                                                                                   );
+        BlockState blockState = entity.getBlockState();
         ChestType chestType = blockState.hasProperty(ChestBlock.TYPE)
                 ? blockState.getValue(ChestBlock.TYPE)
                 : ChestType.SINGLE;

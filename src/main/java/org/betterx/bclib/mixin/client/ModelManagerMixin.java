@@ -2,7 +2,11 @@ package org.betterx.bclib.mixin.client;
 
 import org.betterx.bclib.client.BCLibClient;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.client.resources.model.ModelManager;
+import net.minecraft.resources.ResourceLocation;
+import java.util.Map;
 import net.minecraft.server.packs.resources.PreparableReloadListener;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.profiling.ProfilerFiller;
@@ -32,7 +36,12 @@ public class ModelManagerMixin {
     ) {
         BCLibClient.lazyModelbakery().loadCustomModels(resourceManager);
     }
+
+    @ModifyExpressionValue(method = "reload", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/client/resources/model/ModelManager;loadBlockModels(Lnet/minecraft/server/packs/resources/ResourceManager;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;"))
+    private CompletableFuture<Map<ResourceLocation, BlockModel>> bclib_addModels(
+            CompletableFuture<Map<ResourceLocation, BlockModel>> resources
+    ) {
+        return resources.thenApply(BCLibClient.lazyModelbakery()::withGeneratedModels);
+    }
 }
-
-
-
